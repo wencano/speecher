@@ -1,0 +1,20 @@
+# Enable URL rewriting
+RewriteEngine On
+RewriteBase /mcds/speecher/
+
+# If file or directory exists, serve it
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route everything to index.php
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Security: Prevent access to sensitive files
+<FilesMatch "\.(md|json|log)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set PHP settings
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
